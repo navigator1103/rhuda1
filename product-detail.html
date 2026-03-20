@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireless Headphones - Product Detail</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aimeeai.cloud/tracker.js" data-api-key="cmmz592ct0003qro996grg0nk" data-url="https://aimeeai.cloud" async></script>
+</head>
+<body>
+  <nav>
+    <span class="logo">PixelTest</span>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="product-detail.html" class="active">Product Detail</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="forms.html">Forms</a>
+      <a href="scroll-test.html">Scroll Test</a>
+      <a href="engagement.html">Engagement</a>
+      <a href="links.html">Links & Clicks</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Product data attributes for auto-detection -->
+    <div data-product-id="PROD-001" data-product-name="Wireless Headphones" data-product-price="79.99">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:2rem 0;">
+        <div class="product-img" style="height:400px;border-radius:var(--radius);">🎧</div>
+        <div>
+          <h1>Wireless Headphones</h1>
+          <div class="product-price" style="font-size:2rem;">$79.99</div>
+          <p style="margin:1rem 0;color:var(--text-light);">
+            Premium noise-cancelling wireless headphones with 30-hour battery life.
+            Features active noise cancellation, transparency mode, and multipoint connection.
+          </p>
+
+          <div class="form-group">
+            <label>Color</label>
+            <select id="product-color" onchange="logPixelEvent('filter_applied', 'color: ' + this.value)">
+              <option>Midnight Black</option>
+              <option>Silver</option>
+              <option>Navy Blue</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Quantity</label>
+            <select id="product-qty">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+
+          <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+            <button class="btn btn-primary" style="flex:1;padding:1rem;"
+              data-cart-action="add"
+              data-product-id="PROD-001"
+              data-product-name="Wireless Headphones"
+              data-price="79.99"
+              data-qty="1"
+              data-currency="USD"
+              data-category="electronics"
+              onclick="Cart.add({id:'PROD-001',name:'Wireless Headphones',price:79.99,qty:parseInt(document.getElementById('product-qty').value)})">
+              Add to Cart
+            </button>
+            <button class="btn btn-accent" style="padding:1rem;"
+              onclick="addToWishlist()">
+              ♡ Wishlist
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <h2>Product Details</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Specifications</h3>
+            <p>Driver: 40mm</p>
+            <p>Frequency: 20Hz - 20kHz</p>
+            <p>Battery: 30 hours</p>
+            <p>Weight: 250g</p>
+          </div>
+          <div class="card">
+            <h3>Features</h3>
+            <p>Active Noise Cancellation</p>
+            <p>Bluetooth 5.2</p>
+            <p>Multipoint Connection</p>
+            <p>Touch Controls</p>
+          </div>
+          <div class="card">
+            <h3>In the Box</h3>
+            <p>Headphones</p>
+            <p>Carrying Case</p>
+            <p>USB-C Cable</p>
+            <p>3.5mm Audio Cable</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Customer Reviews</h2>
+        <div class="card" style="margin-bottom:1rem;">
+          <strong>Great sound quality!</strong>
+          <p style="color:var(--text-light);">These headphones exceeded my expectations. The noise cancellation is superb.</p>
+        </div>
+        <div class="card">
+          <strong>Best purchase this year</strong>
+          <p style="color:var(--text-light);">Comfortable for long sessions. Battery lasts forever.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer><p>AIMEE Pixel Test Site</p></footer>
+  <script src="js/cart.js"></script>
+  <script src="js/event-logger.js"></script>
+  <script>
+    function addToWishlist() {
+      if (window.AIMEE) {
+        window.AIMEE.track('wishlist_add', {
+          productId: 'PROD-001',
+          productName: 'Wireless Headphones',
+          price: 79.99
+        });
+      }
+      logPixelEvent('wishlist_add', 'PROD-001');
+      showToast('Added to wishlist!');
+    }
+  </script>
+</body>
+</html>

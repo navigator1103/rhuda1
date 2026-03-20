@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links & Clicks - AIMEE Pixel Test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aimeeai.cloud/tracker.js" data-api-key="cmmz592ct0003qro996grg0nk" data-url="https://aimeeai.cloud" async></script>
+</head>
+<body>
+  <nav>
+    <span class="logo">PixelTest</span>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="product-detail.html">Product Detail</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="forms.html">Forms</a>
+      <a href="scroll-test.html">Scroll Test</a>
+      <a href="engagement.html">Engagement</a>
+      <a href="links.html" class="active">Links & Clicks</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom:0.5rem;">Link & Click Tracking Tests</h1>
+    <p style="color:var(--text-light);margin-bottom:2rem;">Tests: button_click, link_click, outbound_link, hover events</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+      <div>
+        <section>
+          <h2>Button Clicks</h2>
+          <p style="color:var(--text-light);margin-bottom:1rem;">Each button click is tracked with element details.</p>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <button class="btn btn-primary" id="btn-cta-main">Primary CTA Button</button>
+            <button class="btn btn-accent" id="btn-cta-secondary">Secondary CTA Button</button>
+            <button class="btn btn-success" id="btn-signup">Sign Up Button</button>
+            <button class="btn btn-danger" id="btn-delete">Delete Button</button>
+            <button class="btn btn-outline" id="btn-learn-more">Learn More Button</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Internal Links</h2>
+          <p style="color:var(--text-light);margin-bottom:1rem;">Navigation within the site - tracked as link_click events.</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+            <li><a href="products.html">Browse all products</a></li>
+            <li><a href="forms.html">Contact us</a></li>
+            <li><a href="index.html?utm_source=internal&utm_medium=link">Homepage with UTM</a></li>
+            <li><a href="cart.html">View cart</a></li>
+            <li><a href="checkout.html">Go to checkout</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div>
+        <section>
+          <h2>Outbound Links</h2>
+          <p style="color:var(--text-light);margin-bottom:1rem;">External links - tracked as outbound_link events.</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+            <li><a href="https://www.google.com" target="_blank" rel="noopener">Google (opens new tab)</a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener">GitHub (opens new tab)</a></li>
+            <li><a href="https://twitter.com" target="_blank" rel="noopener">Twitter/X (opens new tab)</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn (opens new tab)</a></li>
+            <li><a href="https://aimeeai.cloud" target="_blank" rel="noopener">AIMEE Dashboard (opens new tab)</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Download Links</h2>
+          <p style="color:var(--text-light);margin-bottom:1rem;">File download tracking.</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+            <li><a href="#" onclick="trackDownload('brochure.pdf')">Download Brochure (PDF)</a></li>
+            <li><a href="#" onclick="trackDownload('whitepaper.pdf')">Download Whitepaper (PDF)</a></li>
+            <li><a href="#" onclick="trackDownload('pricing.xlsx')">Download Pricing (Excel)</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Hover Tracking</h2>
+          <p style="color:var(--text-light);margin-bottom:1rem;">Hover over these cards to test hover event tracking.</p>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="card" onmouseenter="trackHover('pricing-card')">
+              <h3>Pricing Plans</h3>
+              <p>Hover to show interest in pricing</p>
+            </div>
+            <div class="card" onmouseenter="trackHover('demo-card')">
+              <h3>Book a Demo</h3>
+              <p>Hover to show interest in demo</p>
+            </div>
+            <div class="card" onmouseenter="trackHover('features-card')">
+              <h3>Features</h3>
+              <p>Hover to show interest in features</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section>
+      <h2>Lead Link Test (aimee_lid parameter)</h2>
+      <p style="color:var(--text-light);margin-bottom:1rem;">Simulate arriving from an email with a lead tracking ID. Click below to reload with aimee_lid parameter.</p>
+      <a href="links.html?aimee_lid=test-lead-12345" class="btn btn-primary">Simulate Email Click (aimee_lid)</a>
+      <span id="lid-status" style="margin-left:1rem;"></span>
+    </section>
+  </div>
+
+  <footer><p>AIMEE Pixel Test Site</p></footer>
+  <script src="js/cart.js"></script>
+  <script src="js/event-logger.js"></script>
+  <script>
+    function trackDownload(file) {
+      if (window.AIMEE) window.AIMEE.track('download', { file: file });
+      logPixelEvent('download', file);
+      showToast('Download tracked: ' + file);
+    }
+
+    function trackHover(element) {
+      logPixelEvent('hover', element);
+    }
+
+    // Check for aimee_lid
+    const params = new URLSearchParams(window.location.search);
+    const lid = params.get('aimee_lid');
+    if (lid) {
+      document.getElementById('lid-status').innerHTML = '<strong style="color:var(--success);">Lead ID detected: ' + lid + '</strong>';
+      logPixelEvent('lead_link', 'aimee_lid=' + lid);
+    }
+  </script>
+</body>
+</html>

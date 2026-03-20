@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - AIMEE Pixel Test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aimeeai.cloud/tracker.js" data-api-key="cmmz592ct0003qro996grg0nk" data-url="https://aimeeai.cloud" async></script>
+</head>
+<body>
+  <nav>
+    <span class="logo">PixelTest</span>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="product-detail.html">Product Detail</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="forms.html">Forms</a>
+      <a href="scroll-test.html">Scroll Test</a>
+      <a href="engagement.html">Engagement</a>
+      <a href="links.html">Links & Clicks</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom:0.5rem;">Products</h1>
+    <p style="color:var(--text-light);margin-bottom:2rem;">Test add-to-cart tracking with data attributes</p>
+
+    <div class="grid">
+      <div class="product-card" data-product-id="PROD-001" data-product-name="Wireless Headphones" data-product-price="79.99">
+        <div class="product-img">🎧</div>
+        <div class="product-info">
+          <h3>Wireless Headphones</h3>
+          <p>Premium noise-cancelling headphones</p>
+          <div class="product-price">$79.99</div>
+          <div class="product-actions">
+            <button class="btn btn-primary"
+              data-cart-action="add"
+              data-product-id="PROD-001"
+              data-product-name="Wireless Headphones"
+              data-price="79.99"
+              data-qty="1"
+              data-currency="USD"
+              data-category="electronics"
+              onclick="Cart.add({id:'PROD-001',name:'Wireless Headphones',price:79.99})">
+              Add to Cart
+            </button>
+            <a href="product-detail.html?id=PROD-001" class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-product-id="PROD-002" data-product-name="Smart Watch" data-product-price="199.99">
+        <div class="product-img">⌚</div>
+        <div class="product-info">
+          <h3>Smart Watch</h3>
+          <p>Fitness tracking & notifications</p>
+          <div class="product-price">$199.99</div>
+          <div class="product-actions">
+            <button class="btn btn-primary"
+              data-cart-action="add"
+              data-product-id="PROD-002"
+              data-product-name="Smart Watch"
+              data-price="199.99"
+              data-qty="1"
+              data-currency="USD"
+              data-category="electronics"
+              onclick="Cart.add({id:'PROD-002',name:'Smart Watch',price:199.99})">
+              Add to Cart
+            </button>
+            <a href="product-detail.html?id=PROD-002" class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-product-id="PROD-003" data-product-name="Running Shoes" data-product-price="129.99">
+        <div class="product-img">👟</div>
+        <div class="product-info">
+          <h3>Running Shoes</h3>
+          <p>Lightweight performance footwear</p>
+          <div class="product-price">$129.99</div>
+          <div class="product-actions">
+            <button class="btn btn-primary"
+              data-cart-action="add"
+              data-product-id="PROD-003"
+              data-product-name="Running Shoes"
+              data-price="129.99"
+              data-qty="1"
+              data-currency="USD"
+              data-category="fashion-shoes"
+              onclick="Cart.add({id:'PROD-003',name:'Running Shoes',price:129.99})">
+              Add to Cart
+            </button>
+            <a href="product-detail.html?id=PROD-003" class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-product-id="PROD-004" data-product-name="Organic Face Cream" data-product-price="34.99">
+        <div class="product-img">🧴</div>
+        <div class="product-info">
+          <h3>Organic Face Cream</h3>
+          <p>Natural skincare for all types</p>
+          <div class="product-price">$34.99</div>
+          <div class="product-actions">
+            <button class="btn btn-primary"
+              data-cart-action="add"
+              data-product-id="PROD-004"
+              data-product-name="Organic Face Cream"
+              data-price="34.99"
+              data-qty="1"
+              data-currency="USD"
+              data-category="beauty-health"
+              onclick="Cart.add({id:'PROD-004',name:'Organic Face Cream',price:34.99})">
+              Add to Cart
+            </button>
+            <a href="product-detail.html?id=PROD-004" class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-product-id="PROD-005" data-product-name="Laptop Stand" data-product-price="49.99">
+        <div class="product-img">💻</div>
+        <div class="product-info">
+          <h3>Laptop Stand</h3>
+          <p>Ergonomic aluminum stand</p>
+          <div class="product-price">$49.99</div>
+          <div class="product-actions">
+            <button class="btn btn-primary"
+              data-cart-action="add"
+              data-product-id="PROD-005"
+              data-product-name="Laptop Stand"
+              data-price="49.99"
+              data-qty="1"
+              data-currency="USD"
+              data-category="electronics"
+              onclick="Cart.add({id:'PROD-005',name:'Laptop Stand',price:49.99})">
+              Add to Cart
+            </button>
+            <a href="product-detail.html?id=PROD-005" class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-product-id="PROD-006" data-product-name="Yoga Mat" data-product-price="24.99">
+        <div class="product-img">🧘</div>
+        <div class="product-info">
+          <h3>Yoga Mat</h3>
+          <p>Non-slip premium exercise mat</p>
+          <div class="product-price">$24.99</div>
+          <div class="product-actions">
+            <button class="btn btn-primary"
+              data-cart-action="add"
+              data-product-id="PROD-006"
+              data-product-name="Yoga Mat"
+              data-price="24.99"
+              data-qty="1"
+              data-currency="USD"
+              data-category="sports"
+              onclick="Cart.add({id:'PROD-006',name:'Yoga Mat',price:24.99})">
+              Add to Cart
+            </button>
+            <a href="product-detail.html?id=PROD-006" class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><p>AIMEE Pixel Test Site</p></footer>
+  <script src="js/cart.js"></script>
+  <script src="js/event-logger.js"></script>
+</body>
+</html>

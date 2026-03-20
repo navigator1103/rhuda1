@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll Test - AIMEE Pixel Test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aimeeai.cloud/tracker.js" data-api-key="cmmz592ct0003qro996grg0nk" data-url="https://aimeeai.cloud" async></script>
+</head>
+<body>
+  <nav>
+    <span class="logo">PixelTest</span>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="product-detail.html">Product Detail</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="forms.html">Forms</a>
+      <a href="scroll-test.html" class="active">Scroll Test</a>
+      <a href="engagement.html">Engagement</a>
+      <a href="links.html">Links & Clicks</a>
+    </div>
+  </nav>
+
+  <div class="container long-content">
+    <h1>Scroll Depth Test</h1>
+    <p style="color:var(--text-light);">Scroll down to trigger milestones at 25%, 50%, 75%, 90%, and 100%. Watch the event log panel.</p>
+
+    <div class="scroll-marker" style="margin-top:3rem;">
+      <h3>Start - 0%</h3>
+      <p>You're at the top. Start scrolling down to trigger scroll_depth events.</p>
+    </div>
+
+    <div style="height:25vh;"></div>
+
+    <div class="scroll-marker">
+      <h3>~25% - First Milestone</h3>
+      <p>The pixel should fire a scroll_depth event at 25%. This indicates basic engagement with the page content.</p>
+    </div>
+
+    <div style="height:25vh;"></div>
+
+    <div class="scroll-marker">
+      <h3>~50% - Halfway Point</h3>
+      <p>scroll_depth at 50%. The visitor has now seen half the page content. This is a good indicator of interest.</p>
+    </div>
+
+    <div style="height:25vh;"></div>
+
+    <div class="scroll-marker">
+      <h3>~75% - Three Quarters</h3>
+      <p>scroll_depth at 75%. The visitor is highly engaged and consuming most of the content on this page.</p>
+    </div>
+
+    <div style="height:20vh;"></div>
+
+    <div class="scroll-marker" style="border-left-color:var(--accent);">
+      <h3>~90% - Almost There</h3>
+      <p>scroll_depth at 90%. This is the last milestone before page_completion. Very high engagement signal.</p>
+    </div>
+
+    <div style="height:15vh;"></div>
+
+    <div class="scroll-marker" style="border-left-color:var(--success);background:#d1fae5;">
+      <h3>100% - Page Completion!</h3>
+      <p>page_completion event should fire. The visitor has scrolled through the entire page. Maximum engagement!</p>
+    </div>
+
+    <div style="height:5vh;"></div>
+  </div>
+
+  <footer><p>AIMEE Pixel Test Site - You reached the bottom!</p></footer>
+  <script src="js/cart.js"></script>
+  <script src="js/event-logger.js"></script>
+</body>
+</html>

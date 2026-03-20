@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - AIMEE Pixel Test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aimeeai.cloud/tracker.js" data-api-key="cmmz592ct0003qro996grg0nk" data-url="https://aimeeai.cloud" async></script>
+</head>
+<body>
+  <nav>
+    <span class="logo">PixelTest</span>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="product-detail.html">Product Detail</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="checkout.html" class="active">Checkout</a>
+      <a href="forms.html">Forms</a>
+      <a href="scroll-test.html">Scroll Test</a>
+      <a href="engagement.html">Engagement</a>
+      <a href="links.html">Links & Clicks</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom:1rem;">Checkout</h1>
+
+    <div class="checkout-steps">
+      <div class="checkout-step active" id="step-1">1. Contact</div>
+      <div class="checkout-step" id="step-2">2. Shipping</div>
+      <div class="checkout-step" id="step-3">3. Payment</div>
+      <div class="checkout-step" id="step-4">4. Confirm</div>
+    </div>
+
+    <!-- Step 1: Contact -->
+    <div id="checkout-step-1">
+      <section>
+        <h2>Contact Information</h2>
+        <form id="contact-form" onsubmit="return nextStep(2)">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+          </div>
+          <button type="submit" class="btn btn-primary">Continue to Shipping</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Step 2: Shipping -->
+    <div id="checkout-step-2" style="display:none;">
+      <section>
+        <h2>Shipping Address</h2>
+        <form id="shipping-form" onsubmit="return nextStep(3)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label for="first-name">First Name</label>
+              <input type="text" id="first-name" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name</label>
+              <input type="text" id="last-name" name="lastName" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" placeholder="123 Main Street" required>
+          </div>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" required>
+            </div>
+            <div class="form-group">
+              <label for="state">State</label>
+              <input type="text" id="state" name="state" required>
+            </div>
+            <div class="form-group">
+              <label for="zip">ZIP Code</label>
+              <input type="text" id="zip" name="zip" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Continue to Payment</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Step 3: Payment -->
+    <div id="checkout-step-3" style="display:none;">
+      <section>
+        <h2>Payment Method</h2>
+        <form id="payment-form" onsubmit="return nextStep(4)">
+          <div class="form-group">
+            <label>Payment Type</label>
+            <select id="payment-method" name="paymentMethod" onchange="selectPayment(this.value)">
+              <option value="">Select payment method...</option>
+              <option value="credit_card">Credit Card</option>
+              <option value="paypal">PayPal</option>
+              <option value="apple_pay">Apple Pay</option>
+            </select>
+          </div>
+          <div id="card-fields" style="display:none;">
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" name="cardNumber" placeholder="4242 4242 4242 4242">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div class="form-group">
+                <label for="card-expiry">Expiry</label>
+                <input type="text" id="card-expiry" name="cardExpiry" placeholder="MM/YY">
+              </div>
+              <div class="form-group">
+                <label for="card-cvc">CVC</label>
+                <input type="text" id="card-cvc" name="cardCvc" placeholder="123">
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Review Order</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Step 4: Confirm -->
+    <div id="checkout-step-4" style="display:none;">
+      <section>
+        <h2>Order Confirmation</h2>
+        <div class="card" style="text-align:center;padding:3rem;">
+          <h1 style="color:var(--success);font-size:3rem;margin-bottom:1rem;">✓</h1>
+          <h2>Order Placed Successfully!</h2>
+          <p style="color:var(--text-light);margin:1rem 0;">Order #TEST-<span id="order-id"></span></p>
+          <p>Total: <strong class="cart-total">$0.00</strong></p>
+          <br>
+          <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer><p>AIMEE Pixel Test Site</p></footer>
+  <script src="js/cart.js"></script>
+  <script src="js/event-logger.js"></script>
+  <script>
+    let currentStep = 1;
+
+    function nextStep(step) {
+      // Hide current, show next
+      document.getElementById('checkout-step-' + currentStep).style.display = 'none';
+      document.getElementById('checkout-step-' + step).style.display = 'block';
+
+      // Update step indicators
+      document.getElementById('step-' + currentStep).classList.remove('active');
+      document.getElementById('step-' + currentStep).classList.add('completed');
+      document.getElementById('step-' + step).classList.add('active');
+
+      currentStep = step;
+
+      // Track checkout progress
+      if (step === 2) logPixelEvent('checkout_step', 'shipping');
+      if (step === 3) logPixelEvent('checkout_step', 'payment');
+      if (step === 4) completePurchase();
+
+      return false; // prevent form submit
+    }
+
+    function selectPayment(method) {
+      document.getElementById('card-fields').style.display = method === 'credit_card' ? 'block' : 'none';
+
+      if (window.AimeeAnalytics && method) {
+        window.AimeeAnalytics.trackEvent('add_payment_info', { method: method });
+        logPixelEvent('add_payment_info', method);
+      }
+    }
+
+    function completePurchase() {
+      const orderId = Math.random().toString(36).substr(2, 8).toUpperCase();
+      document.getElementById('order-id').textContent = orderId;
+
+      if (window.AimeeAnalytics) {
+        window.AimeeAnalytics.trackPurchase({
+          orderId: 'TEST-' + orderId,
+          items: Cart.items,
+          total: Cart.getTotal(),
+          currency: 'USD',
+          paymentMethod: document.getElementById('payment-method')?.value || 'unknown'
+        });
+      }
+      logPixelEvent('purchase', 'Order TEST-' + orderId + ' $' + Cart.getTotal().toFixed(2));
+
+      // Identify user from checkout
+      const email = document.getElementById('email')?.value;
+      if (email && window.AIMEE) {
+        window.AIMEE.identify('checkout-user', { email: email });
+      }
+
+      Cart.clear();
+    }
+  </script>
+</body>
+</html>

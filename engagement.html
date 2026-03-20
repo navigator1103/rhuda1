@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engagement Test - AIMEE Pixel Test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aimeeai.cloud/tracker.js" data-api-key="cmmz592ct0003qro996grg0nk" data-url="https://aimeeai.cloud" async></script>
+</head>
+<body>
+  <nav>
+    <span class="logo">PixelTest</span>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="product-detail.html">Product Detail</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="forms.html">Forms</a>
+      <a href="scroll-test.html">Scroll Test</a>
+      <a href="engagement.html" class="active">Engagement</a>
+      <a href="links.html">Links & Clicks</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom:0.5rem;">Engagement & Interaction Tests</h1>
+    <p style="color:var(--text-light);margin-bottom:2rem;">Tests: time_on_page, engagement_milestone, rage_click, mouse_activity, idle detection</p>
+
+    <div class="grid">
+      <!-- Time on Page -->
+      <div class="card">
+        <h3>Time on Page</h3>
+        <p>Stay on this page to trigger engagement milestones:</p>
+        <ul style="margin:1rem 0;padding-left:1.5rem;">
+          <li>30 seconds - First milestone</li>
+          <li>60 seconds - Engaged</li>
+          <li>120 seconds - Highly engaged</li>
+          <li>300 seconds - Power user</li>
+        </ul>
+        <p>Timer: <strong id="timer">0s</strong></p>
+      </div>
+
+      <!-- Rage Click Test -->
+      <div class="card">
+        <h3>Rage Click Test</h3>
+        <p>Click rapidly (3+ times in 2 seconds) on the button below:</p>
+        <br>
+        <div id="rage-target" style="background:var(--bg);padding:2rem;text-align:center;border-radius:var(--radius);cursor:pointer;border:2px dashed var(--border);">
+          <strong>Click me rapidly!</strong>
+          <p style="font-size:0.8rem;color:var(--text-light);margin-top:0.5rem;">Rage click detected after 3+ rapid clicks</p>
+        </div>
+        <p style="margin-top:0.5rem;font-size:0.85rem;">Clicks: <span id="click-count">0</span></p>
+      </div>
+
+      <!-- Mouse Tracking -->
+      <div class="card">
+        <h3>Mouse Movement</h3>
+        <p>Move your mouse around this area. The pixel tracks mouse paths in batches every 5 seconds.</p>
+        <br>
+        <div id="mouse-area" style="background:var(--bg);height:200px;border-radius:var(--radius);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+          <span id="mouse-coords" style="font-family:monospace;color:var(--text-light);">Move mouse here</span>
+          <canvas id="mouse-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
+        </div>
+      </div>
+
+      <!-- Idle Detection -->
+      <div class="card">
+        <h3>Idle Detection</h3>
+        <p>Stop moving your mouse and interacting for 30 seconds. The pixel will detect idle state and may trigger a session_exit.</p>
+        <br>
+        <div style="background:var(--bg);padding:1.5rem;border-radius:var(--radius);text-align:center;">
+          <p>Status: <strong id="idle-status" style="color:var(--success);">Active</strong></p>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-top:0.5rem;">Idle time: <span id="idle-time">0s</span></p>
+        </div>
+      </div>
+
+      <!-- Tab Visibility -->
+      <div class="card">
+        <h3>Tab Visibility</h3>
+        <p>Switch to another tab and come back. The pixel tracks visibility changes.</p>
+        <br>
+        <div style="background:var(--bg);padding:1.5rem;border-radius:var(--radius);text-align:center;">
+          <p>Tab: <strong id="tab-status" style="color:var(--success);">Visible</strong></p>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-top:0.5rem;">Hidden count: <span id="hidden-count">0</span></p>
+        </div>
+      </div>
+
+      <!-- Custom Events -->
+      <div class="card">
+        <h3>Custom Events</h3>
+        <p>Trigger various custom events:</p>
+        <br>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <button class="btn btn-primary" onclick="trackCustom('video_play', {video:'demo.mp4'})">Video Play</button>
+          <button class="btn btn-accent" onclick="trackCustom('feature_used', {feature:'dark_mode'})">Feature Used</button>
+          <button class="btn btn-success" onclick="trackCustom('share', {platform:'twitter'})">Share Event</button>
+          <button class="btn btn-outline" onclick="trackCustom('download', {file:'brochure.pdf'})">Download Event</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><p>AIMEE Pixel Test Site</p></footer>
+  <script src="js/cart.js"></script>
+  <script src="js/event-logger.js"></script>
+  <script>
+    // Timer
+    let seconds = 0;
+    setInterval(() => {
+      seconds++;
+      document.getElementById('timer').textContent = seconds + 's';
+      if ([30, 60, 120, 300].includes(seconds)) {
+        logPixelEvent('engagement_milestone', seconds + 's');
+      }
+    }, 1000);
+
+    // Rage click counter
+    let clickCount = 0;
+    document.getElementById('rage-target').addEventListener('click', () => {
+      clickCount++;
+      document.getElementById('click-count').textContent = clickCount;
+    });
+
+    // Mouse tracking visualization
+    const mouseArea = document.getElementById('mouse-area');
+    const canvas = document.getElementById('mouse-canvas');
+    const ctx = canvas.getContext('2d');
+    let lastX = 0, lastY = 0;
+
+    mouseArea.addEventListener('mousemove', (e) => {
+      const rect = mouseArea.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      document.getElementById('mouse-coords').textContent = `X: ${Math.round(x)}, Y: ${Math.round(y)}`;
+
+      ctx.strokeStyle = 'rgba(79,70,229,0.3)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(lastX || x, lastY || y);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      lastX = x;
+      lastY = y;
+    });
+
+    // Idle detection
+    let idleSeconds = 0;
+    let idleInterval = setInterval(() => {
+      idleSeconds++;
+      document.getElementById('idle-time').textContent = idleSeconds + 's';
+      if (idleSeconds > 10) {
+        document.getElementById('idle-status').textContent = 'Idle';
+        document.getElementById('idle-status').style.color = 'var(--danger)';
+      }
+    }, 1000);
+
+    ['mousemove', 'keydown', 'click', 'scroll'].forEach(evt => {
+      document.addEventListener(evt, () => {
+        idleSeconds = 0;
+        document.getElementById('idle-status').textContent = 'Active';
+        document.getElementById('idle-status').style.color = 'var(--success)';
+      });
+    });
+
+    // Tab visibility
+    let hiddenCount = 0;
+    document.addEventListener('visibilitychange', () => {
+      const status = document.getElementById('tab-status');
+      if (document.hidden) {
+        hiddenCount++;
+        document.getElementById('hidden-count').textContent = hiddenCount;
+        status.textContent = 'Hidden';
+        status.style.color = 'var(--danger)';
+      } else {
+        status.textContent = 'Visible';
+        status.style.color = 'var(--success)';
+      }
+    });
+
+    // Custom events
+    function trackCustom(event, data) {
+      if (window.AIMEE) window.AIMEE.track(event, data);
+      if (window.AimeeAnalytics) window.AimeeAnalytics.trackEvent(event, data);
+      logPixelEvent(event, JSON.stringify(data));
+      showToast('Tracked: ' + event);
+    }
+  </script>
+</body>
+</html>

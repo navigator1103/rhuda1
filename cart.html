@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - AIMEE Pixel Test</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aimeeai.cloud/tracker.js" data-api-key="cmmz592ct0003qro996grg0nk" data-url="https://aimeeai.cloud" async></script>
+</head>
+<body>
+  <nav>
+    <span class="logo">PixelTest</span>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="product-detail.html">Product Detail</a>
+      <a href="cart.html" class="active">Cart (<span class="cart-count">0</span>)</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="forms.html">Forms</a>
+      <a href="scroll-test.html">Scroll Test</a>
+      <a href="engagement.html">Engagement</a>
+      <a href="links.html">Links & Clicks</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom:2rem;">Shopping Cart</h1>
+
+    <div id="cart-items"></div>
+
+    <div style="display:flex;gap:1rem;margin-top:2rem;justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="Cart.clear()">Clear Cart</button>
+      <a href="checkout.html" class="btn btn-primary"
+        data-cart-action="checkout"
+        onclick="beginCheckout()">
+        Proceed to Checkout
+      </a>
+    </div>
+  </div>
+
+  <footer><p>AIMEE Pixel Test Site</p></footer>
+  <script src="js/cart.js"></script>
+  <script src="js/event-logger.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Cart.renderCart(document.getElementById('cart-items'));
+    });
+
+    function beginCheckout() {
+      if (window.AimeeAnalytics) {
+        window.AimeeAnalytics.trackBeginCheckout({
+          items: Cart.items,
+          total: Cart.getTotal(),
+          currency: 'USD'
+        });
+      }
+      logPixelEvent('begin_checkout', '$' + Cart.getTotal().toFixed(2));
+    }
+  </script>
+</body>
+</html>

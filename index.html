@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIMEE Pixel Test Site - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- AIMEE Tracking Pixel -->
+  <script src="https://aimeeai.cloud/tracker.js" data-api-key="cmmz592ct0003qro996grg0nk" data-url="https://aimeeai.cloud" async></script>
+</head>
+<body>
+  <nav>
+    <span class="logo">PixelTest</span>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Products</a>
+      <a href="product-detail.html">Product Detail</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="forms.html">Forms</a>
+      <a href="scroll-test.html">Scroll Test</a>
+      <a href="engagement.html">Engagement</a>
+      <a href="links.html">Links & Clicks</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <h1>AIMEE Pixel Test Site</h1>
+      <p>Test all pixel tracking features: page views, engagement, forms, e-commerce, popups, and more</p>
+    </div>
+
+    <section>
+      <h2>Test Pages</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Page Views & Sessions</h3>
+          <p>This page tests basic page_view tracking, session_start, visitor ID generation, and UTM parameter capture.</p>
+          <br>
+          <a href="index.html?utm_source=test&utm_medium=email&utm_campaign=pixel_test" class="btn btn-primary">Test with UTM params</a>
+        </div>
+
+        <div class="card">
+          <h3>Products & E-commerce</h3>
+          <p>Test product page views, add to cart, checkout flow, and purchase tracking with data attributes.</p>
+          <br>
+          <a href="products.html" class="btn btn-primary">Browse Products</a>
+        </div>
+
+        <div class="card">
+          <h3>Form Tracking</h3>
+          <p>Test form_start, form_field_focus, form_field_blur, form_submit, and form_abandon events.</p>
+          <br>
+          <a href="forms.html" class="btn btn-primary">Test Forms</a>
+        </div>
+
+        <div class="card">
+          <h3>Scroll Depth</h3>
+          <p>Test scroll_depth milestones at 25%, 50%, 75%, 90%, and page_completion at 100%.</p>
+          <br>
+          <a href="scroll-test.html" class="btn btn-primary">Scroll Test</a>
+        </div>
+
+        <div class="card">
+          <h3>Engagement & Time</h3>
+          <p>Test engagement milestones (30s, 60s, 120s), rage clicks, mouse tracking, and idle detection.</p>
+          <br>
+          <a href="engagement.html" class="btn btn-primary">Engagement Test</a>
+        </div>
+
+        <div class="card">
+          <h3>Links & Outbound</h3>
+          <p>Test button clicks, link clicks, outbound link tracking, and custom events.</p>
+          <br>
+          <a href="links.html" class="btn btn-primary">Test Clicks</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick Actions</h2>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="triggerIdentify()">Identify User</button>
+        <button class="btn btn-accent" onclick="triggerCustomEvent()">Custom Event</button>
+        <button class="btn btn-success" onclick="triggerConversion()">Track Conversion</button>
+        <button class="btn btn-outline" onclick="checkPopup()">Check Segment Popup</button>
+        <button class="btn btn-danger" onclick="triggerError()">Trigger JS Error</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>AIMEE Pixel Test Site &mdash; For testing pixel tracking features</p>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/event-logger.js"></script>
+  <script>
+    function triggerIdentify() {
+      if (window.AIMEE) {
+        window.AIMEE.identify('test-user-001', {
+          email: 'testuser@example.com',
+          name: 'Test User',
+          company: 'Test Corp'
+        });
+        logPixelEvent('identify', 'test-user-001');
+      }
+    }
+
+    function triggerCustomEvent() {
+      if (window.AIMEE) {
+        window.AIMEE.track('button_click', {
+          button: 'custom_event_test',
+          label: 'Testing custom event tracking'
+        });
+        logPixelEvent('custom_event', 'button_click');
+      }
+    }
+
+    function triggerConversion() {
+      if (window.AimeeAnalytics) {
+        window.AimeeAnalytics.trackConversion({
+          type: 'signup',
+          value: 0,
+          label: 'Test Conversion'
+        });
+        logPixelEvent('conversion', 'signup');
+      }
+    }
+
+    function checkPopup() {
+      if (window.AIMEE) {
+        window.AIMEE.checkSegmentPopup();
+        logPixelEvent('popup_check', 'segment popup requested');
+      }
+    }
+
+    function triggerError() {
+      logPixelEvent('error_trigger', 'intentional JS error');
+      throw new Error('Test error for pixel tracking');
+    }
+  </script>
+</body>
+</html>
