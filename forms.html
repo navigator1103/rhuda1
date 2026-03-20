@@ -168,8 +168,15 @@
           name: name,
           company: company
         });
+        // Fire lead_signup for conversion tracking
+        window.AIMEE.track('lead_signup', {
+          email: email,
+          name: name,
+          company: company,
+          value: 0
+        });
       }
-      logPixelEvent('form_submit + identify', email);
+      logPixelEvent('lead_signup + identify', email);
       showToast('Lead submitted! User identified.');
       e.target.reset();
       return false;

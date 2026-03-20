@@ -12,6 +12,18 @@ const Cart = {
     this.save();
     this.updateUI();
     showToast(`Added "${product.name}" to cart`);
+
+    // Fire add_to_cart event for conversion tracking
+    if (window.AIMEE) {
+      window.AIMEE.track('add_to_cart', {
+        productId: product.id,
+        name: product.name,
+        price: product.price,
+        qty: product.qty || 1,
+        value: product.price * (product.qty || 1),
+        currency: 'USD'
+      });
+    }
   },
 
   remove(productId) {

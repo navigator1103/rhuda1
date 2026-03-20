@@ -158,9 +158,15 @@
 
       currentStep = step;
 
-      // Track checkout progress
-      if (step === 2) logPixelEvent('checkout_step', 'shipping');
-      if (step === 3) logPixelEvent('checkout_step', 'payment');
+      // Track checkout progress via AIMEE.track()
+      if (step === 2) {
+        if (window.AIMEE) window.AIMEE.track('begin_checkout', { items: Cart.items, total: Cart.getTotal() });
+        logPixelEvent('begin_checkout', '$' + Cart.getTotal().toFixed(2));
+      }
+      if (step === 3) {
+        if (window.AIMEE) window.AIMEE.track('checkout_shipping', { step: 'shipping' });
+        logPixelEvent('checkout_step', 'shipping');
+      }
       if (step === 4) completePurchase();
 
       return false; // prevent form submit
@@ -169,26 +175,22 @@
     function selectPayment(method) {
       document.getElementById('card-fields').style.display = method === 'credit_card' ? 'block' : 'none';
 
-      if (window.AimeeAnalytics && method) {
-        window.AimeeAnalytics.trackEvent('add_payment_info', { method: method });
+      if (window.AIMEE && method) {
+        window.AIMEE.track('add_payment_info', { method: method });
         logPixelEvent('add_payment_info', method);
       }
     }
 
     function completePurchase() {
       const orderId = Math.random().toString(36).substr(2, 8).toUpperCase();
+      const total = Cart.getTotal();
+      const items = Cart.items.map(i => ({
+        productId: i.id,
+        name: i.name,
+        price: i.price,
+        qty: i.qty
+      }));
       document.getElementById('order-id').textContent = orderId;
-
-      if (window.AimeeAnalytics) {
-        window.AimeeAnalytics.trackPurchase({
-          orderId: 'TEST-' + orderId,
-          items: Cart.items,
-          total: Cart.getTotal(),
-          currency: 'USD',
-          paymentMethod: document.getElementById('payment-method')?.value || 'unknown'
-        });
-      }
-      logPixelEvent('purchase', 'Order TEST-' + orderId + ' $' + Cart.getTotal().toFixed(2));
 
       // Identify user from checkout
       const email = document.getElementById('email')?.value;
@@ -196,6 +198,19 @@
         window.AIMEE.identify('checkout-user', { email: email });
       }
 
+      // Fire purchase event via AIMEE.track() - this is what the server matches for conversions
+      if (window.AIMEE) {
+        window.AIMEE.track('purchase', {
+          orderId: 'TEST-' + orderId,
+          items: items,
+          total: total,
+          currency: 'USD',
+          value: total,
+          paymentMethod: document.getElementById('payment-method')?.value || 'unknown'
+        });
+      }
+
+      logPixelEvent('purchase', 'Order TEST-' + orderId + ' $' + total.toFixed(2));
       Cart.clear();
     }
   </script>
